@@ -18,11 +18,13 @@ class InsaneSearchPlugin : LogentPlugin, PageRescueService {
     override val name: String = "Insane Search"
     override val version: String = BuildConfig.PLUGIN_VERSION
 
-    private val runtime = EngineRuntime()
+    // 메타데이터 스캔 시점에는 런타임과 락을 즉시 만들지 않고 첫 호출에서 지연 초기화해요.
+    private val runtime by lazy { EngineRuntime() }
+    private val providedServices: List<PluginService> = listOf(this)
 
     override fun tools(): List<PluginTool> = emptyList()
 
-    override fun services(): List<PluginService> = listOf(this)
+    override fun services(): List<PluginService> = providedServices
 
     override suspend fun ensureReady(host: PluginHost): Result<Unit> = runtime.ensureReady(host)
 
