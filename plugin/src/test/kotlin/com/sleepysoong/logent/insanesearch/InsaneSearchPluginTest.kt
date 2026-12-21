@@ -48,6 +48,22 @@ class InsaneSearchPluginTest {
     }
 
     @Test
+    fun `onSessionReset 뒤 ensureReady를 다시 호출하면 contentArchive를 다시 조회해요`() = runBlocking {
+        val host = host()
+        val plugin = InsaneSearchPlugin()
+
+        plugin.ensureReady(host).getOrThrow()
+        assertEquals(1, host.contentArchiveCalls)
+        assertEquals(1, host.commands.size)
+
+        plugin.onSessionReset()
+        plugin.ensureReady(host).getOrThrow()
+
+        assertEquals(2, host.contentArchiveCalls)
+        assertEquals(2, host.commands.size)
+    }
+
+    @Test
     fun `배포 실패는 이유를 남기고 다음 호출에서 다시 시도해요`() = runBlocking {
         var attempts = 0
         val host = host {

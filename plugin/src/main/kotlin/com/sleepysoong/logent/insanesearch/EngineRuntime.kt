@@ -43,6 +43,10 @@ internal class EngineRuntime(private val engineVersion: String = ENGINE_VERSION)
     @Volatile
     private var ready = false
 
+    fun reset() {
+        ready = false
+    }
+
     suspend fun ensureReady(host: PluginHost): Result<Unit> {
         if (ready && this.host === host) return Result.success(Unit)
         return mutex.withLock {

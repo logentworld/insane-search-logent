@@ -9,7 +9,7 @@
 - Logent 변경 내역: [`NOTICE`](NOTICE), [`docs/insane-search.md`](docs/insane-search.md)
 - 플러그인 id: `com.sleepysoong.logent.insane-search`
 - 플러그인 키: `sleepysoong:insane_search` (`logent-plugin.json` 단일 정의)
-- Logent 0.0.84 이상 · API artifact 4.0.0 · 엔진 플러그인에는 필수 참조가 없어요
+- Logent 0.0.84 이상 · API artifact 5.0.1 · 엔진 플러그인에는 필수 참조가 없어요
 
 ## 무엇을 하나요
 
@@ -42,15 +42,18 @@ CFFI 소스 빌드를 위해 Termux `pkg`의 `clang`, `pkg-config`, `libffi`가 
 
 ## 검증과 빌드
 
-Android SDK 37, JDK 21, Python 3.11 이상이 필요해요. API artifact 4.0.0은
+Android SDK 37, JDK 21, Python 3.11 이상이 필요해요. API artifact 5.0.1은
 `plugin-api.lock`에 고정하며 GitHub Packages 읽기 권한이 있는 `GITHUB_ACTOR`와
-`GITHUB_TOKEN`을 환경에서 받아요.
+`GITHUB_TOKEN`을 환경에서 받아요. 로컬에 발행한 API를 쓰려면 `-PlogentPluginApiMavenLocal=true`를 넘겨요.
 
 ```bash
+# 로컬 Git 훅 활성화(pre-commit: 금지 경로·매니페스트·잠금·포맷, pre-push: 테스트·lint)
+./scripts/install-hooks.sh
+
 python3 -m pip install beautifulsoup4
 ./scripts/test.sh --python-only
-./scripts/test.sh
-./scripts/build.sh
+./scripts/test.sh -PlogentPluginApiMavenLocal=true
+./scripts/build.sh -PlogentPluginApiMavenLocal=true
 # build/dist/logent-insane-search-v<VERSION>.lpg
 ```
 

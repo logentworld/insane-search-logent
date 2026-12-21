@@ -35,7 +35,7 @@ kotlin {
     }
 }
 
-// 실행 자산은 APK 하나에 ZIP으로 넣어요. argv 한도를 피하려고 플러그인이 APK 경로와 unzip을 써요.
+// 실행 자산은 플러그인 패키지에 ZIP으로 넣어요. argv 한도를 피하려고 플러그인이 콘텐츠 아카이브 경로와 unzip을 써요.
 val repositoryRoot = projectDir.parentFile
 val engineZip = tasks.register<Zip>("insaneSearchEngineZip") {
     from(repositoryRoot.resolve("skills/insane-search")) {
@@ -67,7 +67,7 @@ extensions.getByType<com.android.build.gradle.BaseExtension>().sourceSets.getByN
 )
 apply(from = pluginRepository.resolve("scripts/artifacts.gradle.kts"))
 
-// 자산 ZIP이 없으면 APK에 빈 plugin 자산이 들어가므로 mergeAssets가 반드시 이 태스크를 기다려요.
+// 자산 ZIP이 없으면 플러그인 패키지에 빈 자산이 들어가므로 mergeAssets가 반드시 이 태스크를 기다려요.
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
     dependsOn(stagedAssets)
 }
@@ -77,7 +77,9 @@ tasks.matching { it.name.contains("Lint", ignoreCase = true) }.configureEach {
 }
 
 dependencies {
-    implementation("${apiPin.getProperty("group")}:${apiPin.getProperty("artifact")}:${apiPin.getProperty("version")}")
+    val apiArtifact = "${apiPin.getProperty("group")}:${apiPin.getProperty("artifact")}:${apiPin.getProperty("version")}"
+    compileOnly(apiArtifact)
+    testImplementation(apiArtifact)
     testImplementation("junit:junit:4.13.2")
 }
 

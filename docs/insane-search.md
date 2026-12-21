@@ -8,7 +8,7 @@ Logent의 `PageRescueService`로 제공해요. 원본 커밋은
 
 - 단일 원천은 `skills/insane-search/engine`이에요. 별도 엔진 사본을 만들지 않아요.
 - `plugin/build.gradle.kts`의 `insaneSearchEngineZip`이 `engine.zip`을 만들고,
-  APK의 `assets/plugins/insane-search/engine.zip`에 넣어요.
+  `.lpg` 플러그인 패키지의 `assets/plugins/insane-search/engine.zip`에 넣어요.
 - 테스트·브라우저 템플릿·Node 패키지·캐시를 실행 ZIP에서 제외해요.
 - Termux 배포 위치는 `~/.logent/plugins/insane-search/`예요.
 - `EngineRuntime.ENGINE_VERSION`은 upstream 커밋과 별도의 Logent 배포 revision을
@@ -23,7 +23,7 @@ Logent의 `PageRescueService`로 제공해요. 원본 커밋은
 - Python·pip 자체는 업그레이드하지 않아요. 설치 실패 출력은 마지막 진단으로 길이를
   제한하고 환경의 키·토큰과 URL을 가려요. 실패한 준비는 성공으로 캐시하지 않아요.
 - CPython/Linux에서는 Android 소스 빌드 전제 없이 일반 pip 라이브러리 설치를 사용해요.
-- API artifact는 `com.sleepysoong.logent`의 4.0.0 계약을 유지해요.
+- API artifact는 `com.sleepysoong.logent:logent-plugin-api:5.0.1`을 `plugin-api.lock`에 고정해요.
 
 ## HTTP-only와 browser_use 계약
 
@@ -60,8 +60,8 @@ Kotlin은 `needs_browser`를 `WebRescue.needsBrowser`로, `untried_routes`를
 로그인·CAPTCHA·보안 모듈·차단을 우회하지 않으며 인증 필요·404는 브라우저 재시도를
 강요하지 않아요. MCP 명령이나 로컬 브라우저 설치를 요구하지 않아요.
 
-`browser_use`는 코어 내장 도구예요. 플러그인 dependency는 manifest의
-가용성 gating일 뿐이고, 다른 플러그인의 일반 준비나 X11 시작을 자동 실행하지 않아요.
+`browser_use`는 코어 내장 도구라 필수 플러그인 의존성으로 선언하지 않아요.
+다른 플러그인의 일반 준비나 X11 시작을 자동 실행하지 않아요.
 
 ## 안전 경계
 
